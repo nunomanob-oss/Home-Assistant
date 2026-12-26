@@ -1,0 +1,157 @@
+# Painel de parede compacto para o iPhone 7 Plus (414 × 736 pt, iOS 15).
+# Uma só coluna, botões grandes, só cartões nativos do HA (nada do HACS),
+# para carregar depressa num iPhone antigo.
+#
+# Os IDs de entidade vêm de docs/DEVICES.md. Se no teu HA forem outros
+# (por exemplo depois de passares para o Zigbee2MQTT), troca-os aqui.
+# Instalação: docs/PAINEL_IPHONE.md.
+
+title: Painel
+views:
+  - title: Casa
+    path: casa
+    icon: mdi:home
+    type: sections
+    max_columns: 1
+    theme: Control Room
+    header:
+      layout: center
+      card:
+        type: markdown
+        text_only: true
+        content: >-
+          # {{ now().strftime('%H:%M') }}
+
+          {% set dias = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'] %}
+          {{ dias[now().weekday()] }}, {{ now().day }} ·
+          {{ expand('light.todas_as_luzes') | selectattr('state','eq','on') | list | count }} luzes acesas
+    sections:
+      # 1. Ações rápidas: quatro botões grandes, 2 × 2.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ações rápidas
+            heading_style: subtitle
+          - type: button
+            entity: light.corredor
+            name: Corredor
+            icon: mdi:ceiling-light
+            show_state: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Apagar tudo
+            icon: mdi:lightbulb-group-off
+            tap_action:
+              action: perform-action
+              perform_action: light.turn_off
+              target:
+                entity_id: light.todas_as_luzes
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Abrir estores
+            icon: mdi:window-shutter-open
+            tap_action:
+              action: perform-action
+              perform_action: cover.open_cover
+              target:
+                entity_id: cover.todas_as_persianas
+            grid_options:
+              columns: 6
+              rows: 2
+          - type: button
+            name: Fechar estores
+            icon: mdi:window-shutter
+            tap_action:
+              action: perform-action
+              perform_action: cover.close_cover
+              target:
+                entity_id: cover.todas_as_persianas
+            grid_options:
+              columns: 6
+              rows: 2
+
+      # 2. Luzes: uma linha por luz, com barra de brilho nos candeeiros.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Luzes
+            heading_style: subtitle
+          - type: tile
+            entity: light.quarto_2_tecla_1
+            name: Quarto 2
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.quarto_2_tecla_2
+            name: Quarto 2 · 2
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.quarto_3
+            name: Quarto 3
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.candeeiro_nuno
+            name: Candeeiro Nuno
+            features:
+              - type: light-brightness
+              - type: light-color-temp
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.candeeiro_marisa
+            name: Candeeiro Marisa
+            features:
+              - type: light-brightness
+              - type: light-color-temp
+            grid_options:
+              columns: 12
+
+      # 3. Estores: subir / parar / descer em cada um.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Estores
+            heading_style: subtitle
+          - type: tile
+            entity: cover.persiana_quarto_1
+            name: Quarto 1
+            features:
+              - type: cover-open-close
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: cover.persiana_quarto_2
+            name: Quarto 2
+            features:
+              - type: cover-open-close
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: cover.persiana_quarto_3
+            name: Quarto 3
+            features:
+              - type: cover-open-close
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: cover.persiana_wc
+            name: WC
+            features:
+              - type: cover-open-close
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: cover.persiana_cozinha
+            name: Cozinha
+            features:
+              - type: cover-open-close
+            grid_options:
+              columns: 12

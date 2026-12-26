@@ -1,0 +1,21 @@
+# Tema escuro "control room": fundo quase preto, acento ciano, texto claro.
+# Fundo escuro também poupa o ecrã LCD do iPhone ligado o dia todo.
+Control Room:
+  modes:
+    dark:
+      primary-background-color: "#0b0f14"
+      secondary-background-color: "#121821"
+      card-background-color: "#141b25"
+      ha-card-background: "#141b25"
+      ha-card-border-radius: "16px"
+      ha-card-border-color: "#1f2a38"
+      primary-color: "#38d9f5"
+      accent-color: "#38d9f5"
+      primary-text-color: "#e6edf3"
+      secondary-text-color: "#8b98a8"
+      state-icon-color: "#5b6b7d"
+      state-light-on-color: "#ffc857"
+      state-cover-open-color: "#38d9f5"
+      app-header-background-color: "#0b0f14"
+      app-header-text-color: "#e6edf3"
+      divider-color: "#1f2a38"
