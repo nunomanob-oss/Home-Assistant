@@ -1,0 +1,70 @@
+/* Cores do tema "control room" */
+:root {
+  --fundo: #0b0f14;
+  --cartao: #141b25;
+  --linha: #1f2a38;
+  --texto: #e6edf3;
+  --suave: #9aa7b6;
+  --acento: #38d9f5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 17px/1.5 system-ui, sans-serif;
+}
+
+main { flex: 1; min-height: 0; }
+section { height: 100%; overflow: auto; }
+#mapa, #mapa iframe, #interior img { display: block; width: 100%; height: 100%; border: 0; }
+#interior img { object-fit: contain; }
+
+form { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.2; }
+ol { margin: 0 0 1.5rem; padding-left: 1.25rem; }
+label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: inherit;
+  font: 16px/1.4 ui-monospace, monospace;
+}
+
+#erro { min-height: 1.5em; margin: 0.4rem 0; color: #ffb4a8; }
+#nota { color: var(--suave); font-size: 0.9rem; }
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--linha);
+}
+
+button {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#alternar, button[type="submit"] { border-color: var(--acento); background: var(--acento); color: #06222a; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }

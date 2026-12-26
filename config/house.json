@@ -1,38 +1,102 @@
 {
-  "$comentario": "Medidas em metros. Origem (0,0) = canto interior noroeste do Quarto 1; x cresce para este (direita), y para sul (baixo). Valores tirados da planta do magicplan, arredondados.",
+  "$comentario": "Medidas em metros. Origem (0,0) = canto interior noroeste do Quarto 1; x cresce para este (direita), y para sul (baixo). Valores tirados da planta do magicplan. 'ret' = [x0, y0, x1, y1].",
   "nome": "Casa",
   "alturaParedes": 2.6,
+  "desenho": {
+    "alturaCorte": 0.9,
+    "alturaPeitoril": 0.45
+  },
   "divisoes": [
     {
       "id": "quarto1",
       "nome": "Quarto 1",
-      "poligono": [[0, 0], [3.0, 0], [3.0, 2.85], [2.65, 2.85], [2.65, 4.3], [0, 4.3]],
-      "janelas": [{ "de": [0, 0.72], "ate": [0, 1.98], "persiana": "cover.persiana_quarto_1" }],
+      "poligono": [[0, 0], [3, 0], [3, 2.71], [2.54, 2.71], [2.54, 4.3], [0, 4.3]],
+      "etiqueta": [0.5, 2.45],
+      "janelas": [{"de": [0, 0.72], "ate": [0, 1.98], "persiana": "cover.persiana_quarto_1"}],
+      "portas": [{"nome": "Quarto 1", "de": [2.54, 3.23], "ate": [2.54, 4.03], "folha": {"ret": [1.76, 3.99, 2.54, 4.03]}}],
+      "mobilia": [
+        {
+          "nome": "Cama",
+          "volumes": [
+            { "ret": [0.48, 0, 2, 2.03], "altura": 0.4, "cor": "tecido" },
+            { "ret": [0.55, 0.1, 1.18, 0.46], "base": 0.4, "altura": 0.1, "cor": "almofada" },
+            { "ret": [1.3, 0.1, 1.93, 0.46], "base": 0.4, "altura": 0.1, "cor": "almofada" },
+            { "ret": [0.48, 0.62, 2, 2.03], "base": 0.4, "altura": 0.05, "cor": "manta" }
+          ]
+        },
+        { "nome": "Mesa de cabeceira esquerda", "volumes": [{"ret": [0, 0, 0.48, 0.38], "altura": 0.45, "cor": "movel"}] },
+        { "nome": "Mesa de cabeceira direita", "volumes": [{"ret": [2, 0, 2.48, 0.38], "altura": 0.45, "cor": "movel"}] },
+        { "nome": "Móvel junto à sala", "volumes": [{"ret": [2.6, 0.88, 3, 2.08], "altura": 0.8, "cor": "movel"}] },
+        { "nome": "Cómoda", "volumes": [{"ret": [0.32, 3.88, 1.72, 4.3], "altura": 0.8, "cor": "movel"}] }
+      ],
       "dispositivos": [
-        { "entidade": "light.candeeiro_nuno", "x": 0.55, "y": 2.0 },
-        { "entidade": "light.candeeiro_marisa", "x": 2.3, "y": 2.0 }
+        { "entidade": "light.candeeiro_nuno", "x": 0.24, "y": 0.19 },
+        { "entidade": "light.candeeiro_marisa", "x": 2.24, "y": 0.19 }
       ]
     },
     {
       "id": "sala",
       "nome": "Sala",
-      "poligono": [[3.1, 0], [6.24, 0], [6.24, 4.3], [3.45, 4.3], [3.45, 2.85], [3.1, 2.85]],
-      "janelas": [{ "de": [3.97, 0], "ate": [5.47, 0] }],
-      "portas": [{ "de": [6.24, 3.23], "ate": [6.24, 4.08], "nome": "Porta de entrada" }],
+      "poligono": [[3.12, 0], [6.24, 0], [6.24, 4.3], [3.57, 4.3], [3.57, 2.71], [3.12, 2.71]],
+      "etiqueta": [3.87, 2.42],
+      "janelas": [{"de": [3.99, 0], "ate": [5.49, 0]}],
+      "portas": [
+        { "nome": "Entrada", "de": [6.24, 3.23], "ate": [6.24, 4.08], "folha": {"ret": [6.49, 3.23, 7.3, 3.27]} },
+        { "nome": "Sala", "de": [3.57, 3.23], "ate": [3.57, 4.03], "folha": {"ret": [3.57, 3.99, 4.35, 4.03]} }
+      ],
+      "mobilia": [
+        {
+          "nome": "Móvel da TV",
+          "volumes": [
+            { "ret": [3.12, 0.94, 3.53, 2.54], "altura": 0.45, "cor": "movel" },
+            { "ret": [3.16, 1.05, 3.2, 2.43], "base": 0.45, "altura": 0.6, "cor": "ecra" }
+          ]
+        },
+        { "nome": "Mesa redonda", "volumes": [{"circulo": [3.34, 0.72, 0.2], "altura": 0.5, "cor": "movel"}] },
+        {
+          "nome": "Poltrona",
+          "volumes": [{"poligono": [[3.72, 0.1], [4.162, 0.376], [3.897, 0.801], [3.455, 0.525]], "altura": 0.4, "cor": "tecido"}]
+        },
+        { "nome": "Mesa de centro", "volumes": [{"ret": [4.22, 0.73, 4.73, 1.73], "altura": 0.35, "cor": "movel"}] },
+        {
+          "nome": "Sofá",
+          "volumes": [
+            { "ret": [5.26, 0.39, 6.24, 3.03], "altura": 0.4, "cor": "tecido" },
+            { "ret": [5.26, 0.39, 6.1, 0.51], "base": 0.4, "altura": 0.18, "cor": "tecido" },
+            { "ret": [5.26, 2.91, 6.1, 3.03], "base": 0.4, "altura": 0.18, "cor": "tecido" },
+            { "ret": [6.1, 0.39, 6.24, 3.03], "base": 0.4, "altura": 0.4, "cor": "tecido" }
+          ]
+        },
+        { "nome": "Chaise longue", "volumes": [{"ret": [4.6, 2.18, 5.26, 2.91], "altura": 0.4, "cor": "tecido"}] },
+        {
+          "nome": "Lareira elétrica",
+          "volumes": [
+            { "ret": [4.05, 4.03, 5.33, 4.3], "altura": 0.8, "cor": "ecra" },
+            { "ret": [4.2, 4.1, 5.18, 4.22], "base": 0.8, "altura": 0.04, "cor": "brasa" }
+          ]
+        },
+        { "nome": "Móvel da entrada", "volumes": [{"ret": [5.63, 4.1, 6.24, 4.3], "altura": 0.8, "cor": "movel"}] }
+      ],
       "dispositivos": []
     },
     {
       "id": "corredor",
       "nome": "Corredor",
-      "poligono": [[2.65, 2.85], [3.45, 2.85], [3.45, 6.65], [2.65, 6.65]],
+      "poligono": [[2.66, 2.83], [3.46, 2.83], [3.46, 6.64], [2.66, 6.64]],
+      "etiqueta": [3.06, 4.75],
       "janelas": [],
-      "dispositivos": [{ "entidade": "light.corredor", "x": 3.05, "y": 4.75 }]
+      "portas": [{"nome": "Cozinha", "de": [2.66, 6.64], "ate": [3.46, 6.64], "folha": {"ret": [3.42, 5.84, 3.46, 6.64]}}],
+      "mobilia": [],
+      "dispositivos": [{"entidade": "light.corredor", "x": 3.05, "y": 4.75}]
     },
     {
       "id": "quarto2",
       "nome": "Quarto 2",
-      "poligono": [[0, 4.4], [2.55, 4.4], [2.55, 6.62], [0, 6.62]],
-      "janelas": [{ "de": [0, 5.0], "ate": [0, 6.0], "persiana": "cover.persiana_quarto_2" }],
+      "poligono": [[0, 4.42], [2.55, 4.42], [2.55, 6.64], [0, 6.64]],
+      "etiqueta": [0.6, 4.93],
+      "janelas": [{"de": [0, 5], "ate": [0, 6], "persiana": "cover.persiana_quarto_2"}],
+      "portas": [{"nome": "Quarto 2", "de": [2.55, 4.43], "ate": [2.55, 5.23], "folha": {"ret": [1.77, 4.43, 2.55, 4.47]}}],
+      "mobilia": [],
       "dispositivos": [
         { "entidade": "light.quarto_2_tecla_1", "x": 1.0, "y": 5.5 },
         { "entidade": "light.quarto_2_tecla_2", "x": 1.6, "y": 5.5 }
@@ -41,31 +105,133 @@
     {
       "id": "quarto3",
       "nome": "Quarto 3",
-      "poligono": [[3.6, 4.4], [6.22, 4.4], [6.22, 6.62], [3.6, 6.62]],
-      "janelas": [{ "de": [6.22, 5.0], "ate": [6.22, 6.0], "persiana": "cover.persiana_quarto_3" }],
-      "dispositivos": [{ "entidade": "light.quarto_3", "x": 4.9, "y": 5.5 }]
+      "poligono": [[3.57, 4.42], [6.19, 4.42], [6.19, 6.64], [3.57, 6.64]],
+      "etiqueta": [4.55, 5.35],
+      "janelas": [{"de": [6.19, 5], "ate": [6.19, 6], "persiana": "cover.persiana_quarto_3"}],
+      "portas": [{"nome": "Quarto 3", "de": [3.57, 4.43], "ate": [3.57, 5.23], "folha": {"ret": [3.57, 4.43, 4.35, 4.47]}}],
+      "mobilia": [],
+      "dispositivos": [{"entidade": "light.quarto_3", "x": 4.9, "y": 5.5}]
     },
     {
       "id": "wc",
       "nome": "WC",
-      "poligono": [[1.1, 6.72], [2.57, 6.72], [2.57, 9.57], [1.1, 9.57]],
-      "janelas": [{ "de": [1.1, 7.61], "ate": [1.1, 8.21], "persiana": "cover.persiana_wc" }],
+      "poligono": [[1.07, 6.75], [2.54, 6.75], [2.54, 9.6], [1.07, 9.6]],
+      "etiqueta": [1.7, 7.35],
+      "janelas": [{"de": [1.07, 7.64], "ate": [1.07, 8.24], "persiana": "cover.persiana_wc"}],
+      "portas": [{"nome": "WC", "de": [2.54, 6.79], "ate": [2.54, 7.59], "folha": {"ret": [1.76, 6.79, 2.54, 6.83]}}],
+      "mobilia": [
+        { "nome": "Armário do WC", "volumes": [{"ret": [1.07, 6.84, 1.46, 7.27], "altura": 0.8, "cor": "movel"}] },
+        { "nome": "Bidé", "volumes": [{"ret": [1.07, 7.54, 1.6, 7.9], "altura": 0.38, "cor": "louca"}] },
+        {
+          "nome": "Sanita",
+          "volumes": [
+            { "ret": [1.07, 8.21, 1.68, 8.58], "altura": 0.4, "cor": "louca" },
+            { "ret": [1.07, 8.21, 1.25, 8.58], "base": 0.4, "altura": 0.35, "cor": "louca" }
+          ]
+        },
+        {
+          "nome": "Lavatório",
+          "volumes": [
+            { "ret": [2.07, 7.7, 2.54, 8.6], "altura": 0.8, "cor": "movel" },
+            { "ret": [2.15, 7.9, 2.48, 8.4], "base": 0.8, "altura": 0.06, "cor": "louca" }
+          ]
+        },
+        { "nome": "Duche", "volumes": [{"ret": [1.07, 8.81, 2.54, 9.6], "altura": 0.08, "cor": "louca"}] }
+      ],
       "dispositivos": []
     },
     {
       "id": "cozinha",
       "nome": "Cozinha",
-      "poligono": [[2.66, 6.72], [6.16, 6.72], [6.16, 9.59], [2.66, 9.59]],
-      "janelas": [{ "de": [6.16, 7.43], "ate": [6.16, 8.93], "persiana": "cover.persiana_cozinha" }],
+      "poligono": [[2.66, 6.75], [6.16, 6.75], [6.16, 9.6], [2.66, 9.6]],
+      "etiqueta": [4.2, 7.9],
+      "janelas": [{"de": [6.16, 7.59], "ate": [6.16, 9.09], "persiana": "cover.persiana_cozinha"}],
+      "portas": [
+        {
+          "nome": "Porta exterior da cozinha",
+          "de": [6.16, 6.75],
+          "ate": [6.16, 7.46],
+          "folha": { "ret": [5.45, 6.77, 6.16, 6.81] }
+        }
+      ],
+      "mobilia": [
+        { "nome": "Bancada oeste", "volumes": [{"ret": [2.66, 9.25, 4.37, 9.6], "altura": 0.85, "cor": "movel"}] },
+        { "nome": "Bancada sul", "volumes": [{"ret": [4.37, 9.04, 5.27, 9.6], "altura": 0.85, "cor": "bancada"}] },
+        {
+          "nome": "Canto da bancada",
+          "volumes": [
+            {
+              "poligono": [[5.27, 9.04], [5.58, 8.72], [6.16, 8.72], [6.16, 9.6], [5.27, 9.6]],
+              "altura": 0.85,
+              "cor": "bancada"
+            },
+            { "circulo": [5.75, 9.17, 0.36], "base": 0.85, "altura": 0.03, "cor": "louca" }
+          ]
+        },
+        { "nome": "Bancada este", "volumes": [{"ret": [5.58, 7.52, 6.16, 8.72], "altura": 0.85, "cor": "bancada"}] }
+      ],
       "dispositivos": []
     },
     {
       "id": "lavandaria",
       "nome": "Lavandaria",
-      "poligono": [[1.58, 9.69], [6.16, 9.69], [6.16, 11.8], [5.75, 12.25], [1.75, 10.35]],
-      "janelas": [{ "de": [6.16, 10.44], "ate": [6.16, 11.54] }],
+      "poligono": [[1.83, 9.99], [6.15, 9.99], [6.15, 12.12], [5.87, 12.66], [1.83, 10.47]],
+      "etiqueta": [3.2, 10.1],
+      "janelas": [{"de": [6.15, 10.83], "ate": [6.15, 11.93]}],
+      "portas": [
+        {
+          "nome": "Porta exterior da lavandaria",
+          "de": [6.15, 9.99],
+          "ate": [6.15, 10.74],
+          "folha": { "ret": [5.42, 9.99, 6.15, 10.03] }
+        }
+      ],
+      "mobilia": [
+        { "nome": "Armário da lavandaria", "volumes": [{"ret": [4.22, 9.99, 5.4, 10.55], "altura": 0.85, "cor": "bancada"}] },
+        {
+          "nome": "Prateleiras",
+          "volumes": [{"poligono": [[3.246, 11.237], [5.786, 12.615], [5.953, 12.307], [3.412, 10.93]], "altura": 0.6, "cor": "movel"}]
+        },
+        {
+          "nome": "Máquinas de lavar e secar",
+          "volumes": [
+            {
+              "poligono": [[3.518, 10.987], [4.977, 11.778], [5.097, 11.558], [3.637, 10.767]],
+              "altura": 0.85,
+              "cor": "louca"
+            }
+          ]
+        }
+      ],
       "dispositivos": []
     }
+  ],
+  "paredes": [
+    { "ret": [-0.25, -0.25, 6.49, 0] },
+    { "ret": [-0.25, 0, 0, 6.89] },
+    { "ret": [0, 6.75, 1.07, 6.89] },
+    { "ret": [0.82, 6.89, 1.07, 9.85] },
+    { "ret": [1.07, 9.6, 1.58, 9.85] },
+    { "ret": [1.58, 9.6, 6.49, 9.99] },
+    { "ret": [1.58, 9.99, 1.83, 10.47] },
+    { "ret": [6.24, 0, 6.49, 4.42] },
+    { "ret": [6.19, 4.42, 6.49, 6.75] },
+    { "ret": [6.16, 6.75, 6.49, 9.6] },
+    { "ret": [6.15, 9.99, 6.49, 12.12] },
+    { "ret": [3, 0, 3.12, 2.71] },
+    { "ret": [2.54, 2.71, 3.57, 2.83] },
+    { "ret": [2.54, 2.83, 2.66, 4.3] },
+    { "ret": [0, 4.3, 2.66, 4.42] },
+    { "ret": [3.46, 2.83, 3.57, 4.3] },
+    { "ret": [3.46, 4.3, 6.24, 4.42] },
+    { "ret": [2.55, 4.42, 2.66, 6.64] },
+    { "ret": [3.46, 4.42, 3.57, 6.64] },
+    { "ret": [0, 6.64, 2.66, 6.75] },
+    { "ret": [2.66, 6.64, 3.46, 6.75] },
+    { "ret": [3.46, 6.64, 6.19, 6.75] },
+    { "ret": [2.54, 6.75, 2.66, 9.6] },
+    { "poligono": [[1.58, 10.47], [1.83, 10.47], [5.87, 12.66], [5.97, 13], [1.58, 10.61]] },
+    { "poligono": [[5.87, 12.66], [6.15, 12.12], [6.49, 12.12], [5.97, 13]] }
   ],
   "acoesRapidas": {
     "todasAsLuzes": "light.todas_as_luzes",

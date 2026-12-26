@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'"
+    />
+    <title>Casa</title>
+    <link rel="stylesheet" href="vista.css" />
+    <script src="endereco.js" defer></script>
+    <script src="vista.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section id="exterior" aria-label="Vista exterior">
+        <div id="mapa" hidden></div>
+        <form id="configurar" hidden>
+          <h1>Mostrar a casa por fora</h1>
+          <ol>
+            <li>No computador, abre o Google Maps e procura a tua casa.</li>
+            <li>Entra no Street View e roda até veres a fachada.</li>
+            <li>No menu dos três pontos, escolhe partilhar ou incorporar a imagem. No mapa normal, o botão é «Partilhar».</li>
+            <li>Abre o separador «Incorporar um mapa», carrega em «Copiar HTML» e cola aqui. O link da barra do browser não serve.</li>
+          </ol>
+          <label for="codigo">Código do Google Maps</label>
+          <textarea id="codigo" rows="4" spellcheck="false" autocomplete="off" placeholder="&lt;iframe src=…" aria-describedby="nota erro"></textarea>
+          <p id="erro" role="alert"></p>
+          <button type="submit">Guardar vista</button>
+          <p id="nota">Fica guardado só neste browser. O Google recebe o pedido do mapa sempre que a vista abre.</p>
+        </form>
+      </section>
+      <section id="interior" aria-label="Planta 3D" hidden>
+        <img src="../docs/planta-3d.svg" alt="Planta 3D da casa, com as oito divisões" />
+      </section>
+    </main>
+    <nav>
+      <button type="button" id="mudar" hidden>Mudar imagem</button>
+      <button type="button" id="alternar">Entrar em casa</button>
+    </nav>
+  </body>
+</html>
