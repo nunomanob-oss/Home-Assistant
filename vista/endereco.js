@@ -14,3 +14,13 @@ function enderecoDoMapa(colado) {
   const doGoogle = url.origin === "https://www.google.com" && url.pathname === "/maps/embed";
   return doGoogle && !url.username && url.searchParams.get("pb") ? url.href : null;
 }
+
+/** Explica porque é que o texto colado foi recusado e o que fazer a seguir. */
+function motivoDaRecusa(colado) {
+  const linkNormal =
+    /^(https?:\/\/)?((www\.)?google\.(com|pt)\/maps|maps\.google\.(com|pt)|maps\.app\.goo\.gl|goo\.gl\/maps)([/?#]|$)/i;
+  if (linkNormal.test(colado.trim())) {
+    return "Colaste o link normal do Google Maps, que não pode ser mostrado aqui. Nessa página do mapa, escolhe «Partilhar», depois «Incorporar um mapa» e «Copiar HTML». Cola aqui o que copiaste.";
+  }
+  return "Isto não é o código do Google Maps. O código certo começa por <iframe e copia-se em «Incorporar um mapa».";
+}

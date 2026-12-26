@@ -48,7 +48,7 @@ el("configurar").addEventListener("submit", (evento) => {
   evento.preventDefault();
   const endereco = enderecoDoMapa(el("codigo").value);
   if (!endereco) {
-    el("erro").textContent = "Isto não é o código de incorporação do Google Maps. Copia o HTML em «Incorporar um mapa».";
+    el("erro").textContent = motivoDaRecusa(el("codigo").value);
     return;
   }
   el("erro").textContent = "";
