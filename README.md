@@ -8,6 +8,7 @@ Dashboard próprio para a casa, a substituir a app SmartLife. O Home Assistant (
 /homeassistant      configuração do HA (configuration.yaml, packages/)
 /config/house.json  divisões, janelas, dispositivos e posição de cada um na planta
 /planta             gera docs/planta-3d.svg a partir de config/house.json
+/vista              página com a casa por fora (Google Maps) e a planta 3D por dentro
 /docs               INSTALL.md, DEVICES.md (e, nas próximas fases, VOICE.md e KIOSK.md)
 /web                app React + Vite + TypeScript (a partir da Fase 1)
 /deploy             Caddy com HTTPS e proxy do token (a partir da Fase 1)
@@ -39,6 +40,10 @@ As medidas, paredes, portas, janelas e móveis estão em `config/house.json`. De
 node planta/gerar.mjs
 node --test planta/*.test.mjs
 ```
+
+## Vista exterior
+
+Abre `vista/index.html` no Chrome. Na primeira vez, a página pede o código «Incorporar um mapa» do Google Maps e guarda-o só nesse browser, porque revela onde fica a casa. Não precisa de chave nem de conta de faturação. Testes: `node --test vista/*.test.mjs`.
 
 ## Regras do repositório
 
