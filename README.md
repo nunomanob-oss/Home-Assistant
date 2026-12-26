@@ -7,6 +7,7 @@ Dashboard próprio para a casa, a substituir a app SmartLife. O Home Assistant (
 ```
 /homeassistant      configuração do HA (configuration.yaml, packages/)
 /config/house.json  divisões, janelas, dispositivos e posição de cada um na planta
+/planta             gera docs/planta-3d.svg a partir de config/house.json
 /docs               INSTALL.md, DEVICES.md (e, nas próximas fases, VOICE.md e KIOSK.md)
 /web                app React + Vite + TypeScript (a partir da Fase 1)
 /deploy             Caddy com HTTPS e proxy do token (a partir da Fase 1)
@@ -18,7 +19,7 @@ Dashboard próprio para a casa, a substituir a app SmartLife. O Home Assistant (
 | --- | --- | --- |
 | 0 | Home Assistant numa VM no Mac, dispositivos Tuya no HA, nomes em PT | em curso |
 | 1 | App PWA ligada ao HA em tempo real, lista de luzes, HTTPS, modo demo | — |
-| 2 | Planta 3D isométrica com as divisões a acender | — |
+| 2 | Planta 3D isométrica com as divisões a acender | desenho feito, falta ligar às luzes |
 | 3 | Persianas e cenas | — |
 | 4 | Voz: Siri (HomeKit Bridge), microfone na app, Atalhos | — |
 | 5 | Videoporteiro EZVIZ CP5, histórico e alertas | — |
@@ -27,6 +28,17 @@ Dashboard próprio para a casa, a substituir a app SmartLife. O Home Assistant (
 ## Começar
 
 Segue o [docs/INSTALL.md](docs/INSTALL.md) e depois o [docs/DEVICES.md](docs/DEVICES.md).
+
+## Planta 3D
+
+![Planta 3D da casa](docs/planta-3d.svg)
+
+As medidas, paredes, portas, janelas e móveis estão em `config/house.json`. Depois de o alterares, com o Node 22 ou mais recente:
+
+```
+node planta/gerar.mjs
+node --test planta/*.test.mjs
+```
 
 ## Regras do repositório
 
