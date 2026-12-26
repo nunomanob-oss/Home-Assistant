@@ -17,7 +17,7 @@ const CORES = {
   manta: "#52688c",
   bancada: "#5d6875",
   louca: "#b4c0cc",
-  pedra: "#59525a",
+  brasa: "#ff9d4d",
   ecra: "#10161e",
   porta: "#6d7f92",
 };
@@ -186,7 +186,6 @@ function itemMovel(movel, divisao) {
   return {
     nome: movel.nome,
     pegada: volumes[0].pegada,
-    noChao: volumes.every((v) => v.altura === 0),
     svg:
       `<g class="movel"${atributos({ "data-divisao": divisao.id })}><title>${escapar(movel.nome)}</title>` +
       ordenados.map(prisma).join("") +
@@ -242,7 +241,7 @@ export function desenharPlanta(casa, { mobilia = true } = {}) {
       svg: `<g class="parede">${prisma({ pegada, altura, cor: "parede" })}</g>`,
     })),
     ...vaos.map((v) => (v.tipo === "porta" ? itemPorta(v, casa.desenho) : itemJanela(v, casa.desenho))),
-    ...moveis.filter((m) => !m.noChao),
+    ...moveis,
   ];
   const soleiras = vaos.filter((v) => v.tipo === "porta").map((v) => poligono(v.pegada, { fill: "#2c3d50" }));
   const { x, y, l, a } = limites(casa, altura);
@@ -254,7 +253,6 @@ export function desenharPlanta(casa, { mobilia = true } = {}) {
     '<g id="planta-chao">',
     ...casa.divisoes.map(desenharChao),
     ...soleiras,
-    ...moveis.filter((m) => m.noChao).map((m) => m.svg),
     "</g>",
     '<g id="planta-volumes" stroke-linejoin="round">',
     ...ordenar(volumes).map((i) => i.svg),

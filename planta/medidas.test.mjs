@@ -74,9 +74,9 @@ test("os dispositivos ficam dentro da sua divisão", () => {
   }
 });
 
-test("a mobília fica dentro da sua divisão (exceto a embutida)", () => {
+test("a mobília fica dentro da sua divisão", () => {
   for (const d of casa.divisoes) {
-    for (const movel of (d.mobilia ?? []).filter((m) => !m.embutida)) {
+    for (const movel of d.mobilia) {
       const p = volumeParaPoligono(movel.volumes[0]);
       const c = [0, 1].map((k) => p.reduce((s, v) => s + v[k], 0) / p.length);
       for (const v of p) {

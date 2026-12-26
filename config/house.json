@@ -68,8 +68,13 @@
           ]
         },
         { "nome": "Chaise longue", "volumes": [{"ret": [4.6, 2.18, 5.26, 2.91], "altura": 0.4, "cor": "tecido"}] },
-        { "nome": "Base da lareira", "volumes": [{"ret": [4.05, 3.67, 5.33, 4.03], "altura": 0, "cor": "pedra"}] },
-        { "nome": "Lareira", "embutida": true, "volumes": [{"ret": [4.05, 4.03, 5.33, 4.77], "altura": 1.1, "cor": "pedra"}] },
+        {
+          "nome": "Lareira elétrica",
+          "volumes": [
+            { "ret": [4.05, 4.03, 5.33, 4.3], "altura": 0.8, "cor": "ecra" },
+            { "ret": [4.2, 4.1, 5.18, 4.22], "base": 0.8, "altura": 0.04, "cor": "brasa" }
+          ]
+        },
         { "nome": "Móvel da entrada", "volumes": [{"ret": [5.63, 4.1, 6.24, 4.3], "altura": 0.8, "cor": "movel"}] }
       ],
       "dispositivos": []
@@ -101,16 +106,9 @@
       "id": "quarto3",
       "nome": "Quarto 3",
       "poligono": [[3.57, 4.42], [6.19, 4.42], [6.19, 6.64], [3.57, 6.64]],
-      "etiqueta": [4.0, 5.4],
+      "etiqueta": [4.55, 5.35],
       "janelas": [{"de": [6.19, 5], "ate": [6.19, 6], "persiana": "cover.persiana_quarto_3"}],
-      "portas": [
-        {
-          "nome": "Quarto 3",
-          "de": [3.57, 4.43],
-          "ate": [3.57, 5.23],
-          "folha": { "poligono": [[3.57, 4.43], [4.02, 5.07], [3.987, 5.093], [3.57, 4.5]] }
-        }
-      ],
+      "portas": [{"nome": "Quarto 3", "de": [3.57, 4.43], "ate": [3.57, 5.23], "folha": {"ret": [3.57, 4.43, 4.35, 4.47]}}],
       "mobilia": [],
       "dispositivos": [{"entidade": "light.quarto_3", "x": 4.9, "y": 5.5}]
     },
@@ -225,8 +223,7 @@
     { "ret": [2.54, 2.83, 2.66, 4.3] },
     { "ret": [0, 4.3, 2.66, 4.42] },
     { "ret": [3.46, 2.83, 3.57, 4.3] },
-    { "ret": [3.46, 4.3, 4.05, 4.42] },
-    { "ret": [5.33, 4.3, 6.24, 4.42] },
+    { "ret": [3.46, 4.3, 6.24, 4.42] },
     { "ret": [2.55, 4.42, 2.66, 6.64] },
     { "ret": [3.46, 4.42, 3.57, 6.64] },
     { "ret": [0, 6.64, 2.66, 6.75] },
